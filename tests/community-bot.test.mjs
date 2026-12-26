@@ -64,7 +64,7 @@ test("PR handler stays on trusted metadata with comment-only permissions", () =>
   assert.match(job, /permissions:\n      pull-requests: write\n/);
   assert.equal(job.match(/^ {6}[a-z-]+: (read|write)$/gm).length, 1, "exactly one permission");
   assert.doesNotMatch(job, /actions\/checkout/);
-  assert.doesNotMatch(job, /^\s+run:/m);
+  assert.doesNotMatch(job, /^\s*(?:-\s+)?run:/m);
   assert.doesNotMatch(job, /head\.(sha|ref|repo)/);
   assert.doesNotMatch(job, /\$\{\{/);
 });
