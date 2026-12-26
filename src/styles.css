@@ -1164,3 +1164,14 @@ body {
     24px 24px,
     24px 24px;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.lesson-presentation, .lesson-compare-panel, .lesson-spatial-canvas, .arcade),
+  :is(.lesson-presentation, .lesson-compare-panel, .arcade) *,
+  :is(.lesson-presentation, .lesson-compare-panel, .arcade) *::before,
+  :is(.lesson-presentation, .lesson-compare-panel, .arcade) *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
