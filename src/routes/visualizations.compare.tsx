@@ -1,3 +1,4 @@
+import { StepSummary } from "@/components/visualizations/StepSummary";
 import { Box } from "lucide-react";
 import { DEFAULT_SCENE_CAMERA } from "@/lib/visualizations/camera";
 import { useMemo, useState, type FormEvent } from "react";
@@ -202,6 +203,7 @@ function SortingPanel({
       aria-label={side + " sorting player"}
       className="lesson-compare-panel min-w-0 space-y-3 rounded-xl border border-border/70 bg-card p-4"
     >
+      <StepSummary step={step} index={player.index} total={steps.length} name={side + " " + lesson.name} />
       <div className="lesson-inline-only flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-lg font-semibold">{lesson.name}</h3>
         <Button
@@ -220,6 +222,7 @@ function SortingPanel({
           index={player.index}
           total={steps.length}
           playing={player.playing}
+          reducedMotion={player.reducedMotion}
           speed={speed}
           atStart={player.atStart}
           atEnd={player.atEnd}

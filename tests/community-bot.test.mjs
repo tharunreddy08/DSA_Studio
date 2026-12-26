@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-const workflow = readFileSync(new URL("../.github/workflows/community-bot.yml", import.meta.url), "utf8");
+const workflow = readFileSync(new URL("../.github/workflows/community-bot.yml", import.meta.url), "utf8").replace(/\r\n/g, "\n");
 
 // Returns the text of one top-level job (from "  <name>:" to the next job).
 function jobBlock(name) {
@@ -131,7 +131,7 @@ test("issue proof prompt is unchanged and still limited to issues: write", async
 });
 
 test("CI workflow stays separate from the community bot", () => {
-  const ci = readFileSync(new URL("../.github/workflows/ci.yml", import.meta.url), "utf8");
+  const ci = readFileSync(new URL("../.github/workflows/ci.yml", import.meta.url), "utf8").replace(/\r\n/g, "\n");
   assert.match(ci, /^name: CI$/m);
   assert.doesNotMatch(ci, /pull_request_target/);
   assert.doesNotMatch(workflow, /build-and-test/);

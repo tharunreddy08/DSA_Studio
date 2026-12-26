@@ -28,6 +28,9 @@ function deriveRouteTitle(pathname: string): string {
   if (pathname === "/notes") return "Notes Library";
   if (pathname === "/sheets") return "My Sheets";
   if (pathname === "/pricing") return "Pricing";
+  if (pathname === "/apply") return "Community application";
+  if (pathname === "/leaderboard") return "Community leaderboard";
+  if (pathname === "/help") return "Help & Contact";
   if (pathname === "/visualizations" || pathname.startsWith("/visualizations/"))
     return "Visualizations";
   if (pathname === "/revision") return "Revision";
@@ -47,7 +50,12 @@ export function PersistentWorkspaceLayout({ children }: { children: ReactNode })
       pathname: r.location.pathname,
       hideShell:
         r.matches.length <= 1 ||
-        r.matches.some((m) => m.status === "notFound" || m.status === "error"),
+        r.matches.some(
+          (match) =>
+            match.status === "notFound" ||
+            match.status === "error" ||
+            match.routeId === "/community/badge/$githubId/$role",
+        ),
     }),
   });
 
@@ -86,13 +94,13 @@ export function PersistentWorkspaceLayout({ children }: { children: ReactNode })
         {/* Full-width proportional responsive workspace */}
         <div className="relative z-10 flex min-h-dvh w-full px-2.5 sm:px-4 md:px-5 lg:px-6 pt-[var(--workspace-top-inset)] pb-2 md:pb-3 gap-2.5 sm:gap-3 md:gap-4 lg:gap-5 items-stretch">
           <AppSidebar />
-          <div className="flex min-w-0 flex-1 flex-col">
+          <div className="@container flex min-w-0 flex-1 flex-col">
             <AppHeader title={headerTitle} />
             <main
               key={pathname}
               id="workspace-main"
               tabIndex={-1}
-              className="flex flex-1 flex-col w-full pt-[clamp(0.5rem,1.5vh,1rem)] animate-fade-in-up"
+              className="flex flex-1 flex-col w-full pt-2.5"
             >
               {children}
             </main>
@@ -128,13 +136,9 @@ export function AppShell({ title, children }: { title: string; children: ReactNo
       {/* Full-width proportional responsive workspace */}
       <div className="relative z-10 flex min-h-dvh w-full px-2.5 sm:px-4 md:px-5 lg:px-6 pt-[var(--workspace-top-inset)] pb-2 md:pb-3 gap-2.5 sm:gap-3 md:gap-4 lg:gap-5 items-stretch">
         <AppSidebar />
-        <div className="flex min-w-0 flex-1 flex-col">
+        <div className="@container flex min-w-0 flex-1 flex-col">
           <AppHeader title={title} />
-          <main
-            id="workspace-main"
-            tabIndex={-1}
-            className="flex flex-1 flex-col w-full pt-[clamp(0.5rem,1.5vh,1rem)] animate-fade-in-up"
-          >
+          <main id="workspace-main" tabIndex={-1} className="flex flex-1 flex-col w-full pt-2.5">
             {children}
           </main>
           <AppFooter />
