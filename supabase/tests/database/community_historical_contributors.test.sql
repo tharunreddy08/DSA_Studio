@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(28);
+select plan(32);
 
 insert into auth.users (id, email) values
   ('90000000-0000-4000-8000-000000000011', 'historical-ambassador@example.test'),
@@ -22,7 +22,8 @@ select ok(not has_function_privilege('anon', 'public.claim_community_contributor
 set local role service_role;
 select is(public.replace_community_github_scores(
   '[{"github_id":202,"github_login":"previous-handle","merged_prs":2,"completed_issues":1},
-    {"github_id":204,"github_login":"never-signed-in","merged_prs":1,"completed_issues":0}]',
+    {"github_id":204,"github_login":"never-signed-in","merged_prs":1,"completed_issues":0},
+    {"github_id":181569773,"github_login":"renamed-maintainer","merged_prs":100,"completed_issues":0}]',
   '2026-12-26T10:00:00Z'
 ), true, 'the backfill can store historical scores and public usernames');
 reset role;
@@ -34,6 +35,14 @@ select is(public.get_community_leaderboard('contributor')->'entries'->0->>'githu
   'previous-handle', 'guests can read ranked public GitHub handles');
 select is(public.get_community_leaderboard('contributor')->'entries'->0->>'githubId',
   '202', 'rankings use the stable public GitHub ID for the avatar and badge');
+select is(public.get_community_leaderboard('all')->'entries'->0->>'rank',
+  '1', 'the highest-ranked participant takes first place');
+select is(public.get_community_leaderboard('all')->>'total',
+  '2', 'the maintainer is excluded from the total regardless of GitHub login');
+select is(public.get_community_leaderboard('contributor', 1)->'entries'->0->>'githubId',
+  '204', 'pagination counts only ranked contributors');
+select is(public.get_community_public_profile(null, 181569773)->>'points', '1000',
+  'public badges retain the maintainer contribution score');
 select is(public.get_community_public_profile(null, 202)->'roles'->>0, 'contributor',
   'the public badge is verifiable before the historical member signs in');
 select is(public.get_community_public_profile(null, 202)->>'profileSlug', null::text,
