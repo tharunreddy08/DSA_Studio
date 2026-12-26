@@ -1,4 +1,4 @@
-import type { ProgressEntry, ProgressMap } from "../progress-store";
+import type { ProgressEntry, ProgressMap } from "./progress.types";
 
 /**
  * Guest progress persistence in IndexedDB (#38).

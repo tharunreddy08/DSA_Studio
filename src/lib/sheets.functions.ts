@@ -36,7 +36,8 @@ function toSheet(row: SheetRow): SavedSheet {
 }
 
 function hex(bytes: Uint8Array) {
-  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  const digits = "0123456789abcdef";
+  return Array.from(bytes, (byte) => digits[byte >> 4] + digits[byte & 15]).join("");
 }
 
 export const listSheets = createServerFn({ method: "GET" })

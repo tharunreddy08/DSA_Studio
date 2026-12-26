@@ -140,7 +140,8 @@ jobs:
         run: npm install -g supabase@3.5.0
 
       - name: Start local Supabase
-        run: supabase start
+        # pgTAP does not need the Mailpit inbox or its host port 54324.
+        run: supabase start --exclude mailpit
         timeout-minutes: 10
         # supabase/config.jsonc is present and complete.
         # project_id: DSA_Studio, db.major_version: 17.

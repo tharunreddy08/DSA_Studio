@@ -1,3 +1,4 @@
+import { dayKey } from "@/lib/dates";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ClientOnly, createFileRoute, Link } from "@tanstack/react-router";
 import { Download, RotateCcw, Upload } from "lucide-react";
@@ -87,8 +88,7 @@ function ProgressPage() {
     const payload = { version: 1 as const, progress };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
-    const date = new Date();
-    const datePart = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+    const datePart = dayKey(new Date());
     const anchor = document.createElement("a");
     anchor.href = url;
     anchor.download = `dsa-progress-${datePart}.json`;
